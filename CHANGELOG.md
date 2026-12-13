@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.42 - 2026-12-13
 
 - Support Antigravity Desktop 2.x on the local quota service, show separate five-hour and weekly limits, and surface the tighter limit on the compact widget. Retain legacy language-server support.
 - Update cross-spawn, ws and serde_json for release security checks.
