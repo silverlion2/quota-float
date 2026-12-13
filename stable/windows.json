@@ -1,39 +1,39 @@
 {
-  "version": "0.3.41",
-  "notes": "**Full Changelog**: https://github.com/silverlion2/quota-float/compare/v0.3.40...v0.3.41\n\n## Platform scope\n\nWindows only.\n\n## Platform signing\n\n- Windows Authenticode: not configured\n\nTauri updater signatures are verified for the published platform artifacts.\n\n## Privacy\n\nQuota Float remains local-first: it reads existing local sign-in state only for quota requests and does not upload prompts, chats, raw quota responses, or local credentials.",
-  "pub_date": "2026-11-25T17:02:25Z",
-  "release_url": "https://github.com/silverlion2/quota-float/releases/tag/v0.3.41",
+  "version": "0.3.42",
+  "notes": "**Full Changelog**: https://github.com/silverlion2/quota-float/compare/v0.3.41...v0.3.42\n\n## Platform scope\n\nWindows only.\n\n## Platform signing\n\n- Windows Authenticode: not configured\n\nTauri updater signatures are verified for the published platform artifacts.\n\n## Privacy\n\nQuota Float remains local-first: it reads existing local sign-in state only for quota requests and does not upload prompts, chats, raw quota responses, or local credentials.",
+  "pub_date": "2026-12-13T05:45:29Z",
+  "release_url": "https://github.com/silverlion2/quota-float/releases/tag/v0.3.42",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTaUNQQ05oekM5N3ZwaTI1bkVmVFhNbzBoSVRFcnZMRHpqV29PNUpLRlE5SXR4azc3RGVIZUZDQVNYcTJPNnAyZ09VbGJUQU5GNldqc2pYU05UNVVCcHFGbzFxZ2FHMFE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjI1OTQ2CWZpbGU6UXVvdGEgRmxvYXRfMC4zLjQxX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuNDEKdmM3OVZLL2JCYkR3UE4yRXpNSWRxUDlDbTcwZ214aEpwOFdqT1MvTTlWbFJyWjhtU0NvRndzSlJFZmsvSWZPQ2JtdnRHNTg5dDl4RzliZXBXUGcvQkE9PQo=",
-      "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.41/Quota.Float_0.3.41_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTaUNQQ05oekM5N3NLSjVmVXdPVlA5NUhTQjBXWmZxRUlzbTFnUk9QanlQYXFCMTFrS1NTVkdQaHQyUFdYMms1WUVVVkM3aFhXVHNOMzh6QnFibFQ1d2FGRXhKM0NMMlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNTA1CWZpbGU6UXVvdGEgRmxvYXRfMC4zLjQyX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuNDIKdmtDU2ZldXd2dkZJRnU1cmxIamUxemE3QjBacGszK0xjbXl6bW12UmpwdGs1WmFua0V0TS9xUEU3YWJuMW5EQzM3eWZRT3dlWGtuaXN5ZWF4eFdhQ2c9PQo=",
+      "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.42/Quota.Float_0.3.42_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTaUNQQ05oekM5N3ZwaTI1bkVmVFhNbzBoSVRFcnZMRHpqV29PNUpLRlE5SXR4azc3RGVIZUZDQVNYcTJPNnAyZ09VbGJUQU5GNldqc2pYU05UNVVCcHFGbzFxZ2FHMFE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjI1OTQ2CWZpbGU6UXVvdGEgRmxvYXRfMC4zLjQxX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuNDEKdmM3OVZLL2JCYkR3UE4yRXpNSWRxUDlDbTcwZ214aEpwOFdqT1MvTTlWbFJyWjhtU0NvRndzSlJFZmsvSWZPQ2JtdnRHNTg5dDl4RzliZXBXUGcvQkE9PQo=",
-      "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.41/Quota.Float_0.3.41_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTaUNQQ05oekM5N3NLSjVmVXdPVlA5NUhTQjBXWmZxRUlzbTFnUk9QanlQYXFCMTFrS1NTVkdQaHQyUFdYMms1WUVVVkM3aFhXVHNOMzh6QnFibFQ1d2FGRXhKM0NMMlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNTA1CWZpbGU6UXVvdGEgRmxvYXRfMC4zLjQyX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuNDIKdmtDU2ZldXd2dkZJRnU1cmxIamUxemE3QjBacGszK0xjbXl6bW12UmpwdGs1WmFua0V0TS9xUEU3YWJuMW5EQzM3eWZRT3dlWGtuaXN5ZWF4eFdhQ2c9PQo=",
+      "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.42/Quota.Float_0.3.42_x64-setup.exe"
     }
   },
   "_quotaFloat": {
     "repository": "silverlion2/quota-float",
     "platform": "windows",
-    "releaseId": 458378955,
-    "releaseCommit": "93c127be469ea2fdd3fe37499b65a5554353e8b7",
-    "tag": "v0.3.41",
-    "runId": 45657276735,
+    "releaseId": 480119339,
+    "releaseCommit": "4c7ef810d72da531b42ff06a9fe218e4c84041d4",
+    "tag": "v0.3.42",
+    "runId": 49071127049,
     "assets": [
       {
-        "id": 792361955,
-        "name": "Quota.Float_0.3.41_x64-setup.exe",
-        "size": 5031002,
-        "digest": "sha256:26457b3961ec08e651d5c96bee81d36a166a4cc0380d23795d0c83b32eebcedf",
-        "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.41/Quota.Float_0.3.41_x64-setup.exe"
+        "id": 873239798,
+        "name": "Quota.Float_0.3.42_x64-setup.exe",
+        "size": 5051178,
+        "digest": "sha256:63a79c4fee2f5a92059f0f63dc7396d615591dbeddc3060b5d282a5c8f36a3bc",
+        "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.42/Quota.Float_0.3.42_x64-setup.exe"
       },
       {
-        "id": 792362023,
-        "name": "Quota.Float_0.3.41_x64-setup.exe.sig",
+        "id": 873239851,
+        "name": "Quota.Float_0.3.42_x64-setup.exe.sig",
         "size": 444,
-        "digest": "sha256:50d03dab84ae610194b914b6fe26c97e79cbda289451f8924030113f4cf7f042",
-        "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.41/Quota.Float_0.3.41_x64-setup.exe.sig"
+        "digest": "sha256:f08540b3dbff765e85f96bd384cfb799d306ed243a5705897d77b2a914e432d5",
+        "url": "https://github.com/silverlion2/quota-float/releases/download/v0.3.42/Quota.Float_0.3.42_x64-setup.exe.sig"
       }
     ]
   }
