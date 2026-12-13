@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Support Antigravity Desktop 2.x on the local quota service, show separate five-hour and weekly limits, and surface the tighter limit on the compact widget. Retain legacy language-server support.
+- Update cross-spawn, ws and serde_json for release security checks.
+
 ## 0.3.41 - 2026-11-25
 
 - Update native URL and cookie dependencies for RUSTSEC-2026-0592 and RUSTSEC-2026-0594 before independent Windows publication.

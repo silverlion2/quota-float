@@ -688,6 +688,19 @@ describe("QuotaCard platform ledger", () => {
     expect(screen.getByText("Current")).toBeInTheDocument();
   });
 
+  it("shows the tighter Antigravity window on the edge bar and both windows in details", () => {
+    const snapshot = { ...antigravity, weeklyWindow: codex.weeklyWindow };
+    const props = { snapshot, snapshots: [snapshot], onSelectProvider: noop, onDrag: noop, onHover: noop };
+    const { rerender } = render(<QuotaBar {...props} edge="right" language="en" />);
+    expect(screen.getByLabelText(/ANTIGRAVITY 68% left Current/)).toBeInTheDocument();
+    const lowWeek = { ...snapshot, weeklyWindow: { ...codex.weeklyWindow!, remainingPercent: 0 } };
+    rerender(<QuotaBar {...props} snapshot={lowWeek} snapshots={[lowWeek]} edge="right" language="en" />);
+    expect(screen.getByLabelText(/ANTIGRAVITY 0% left Low quota/)).toBeInTheDocument();
+    rerender(<QuotaCard {...props} preferences={preferences} onLock={noop} onLanguage={noop} consumingProviders={new Set()} />);
+    expect(screen.getByText("Lowest remaining by window")).toBeInTheDocument();
+    expect(screen.getAllByRole("progressbar").map(el => el.getAttribute("aria-valuenow"))).toEqual(expect.arrayContaining(["68", "74"]));
+  });
+
   it("shrinks when providers disappear and offers a keyboard-accessible detail action", () => {
     const onHover = vi.fn();
     const props = { snapshot: codex, edge: "right" as const, language: "en" as const, onSelectProvider: noop, onDrag: noop, onHover };

@@ -98,6 +98,14 @@ function StatusIcon({ status, expired = false }: { status: ProviderSnapshot["sta
   return <WarningCircle weight="duotone" />;
 }
 
+function headlineQuota(snapshot: ProviderSnapshot, windows: NamedQuotaWindow[]) {
+  if (snapshot.provider === "antigravity") {
+    return windows.reduce<NamedQuotaWindow | null>((lowest, current) =>
+      !lowest || current.window.remainingPercent < lowest.window.remainingPercent ? current : lowest, null);
+  }
+  return windows.find(({ period }) => period === "weekly") ?? windows[0] ?? null;
+}
+
 function quotaAvailableLabel(period: QuotaPeriod, remaining: number, language: Language): string {
   const t = copy[language];
   if (period === "weekly") return t.availableLabel(remaining);
@@ -420,7 +428,7 @@ export function CockpitDashboard({
 }: CockpitDashboardProps) {
   const now = useMinuteClock();
   const windows = trackedQuotaWindows(snapshot);
-  const headlineWindow = windows.find(({ period }) => period === "weekly") ?? windows[0] ?? null;
+  const headlineWindow = headlineQuota(snapshot, windows);
   const remaining = headlineWindow ? clampPercent(headlineWindow.window.remainingPercent) : null;
   const balance = snapshot.balanceRemaining ?? null;
   const unlimited = snapshot.balanceUnit === "unlimited";
@@ -633,7 +641,9 @@ export const QuotaCard = memo(function QuotaCard({
       : singleQuotaWindow?.period === "monthly"
         ? t.monthlyShort
         : null;
-  const metricTitle = showQuotaWindowList ? t.quotaWindows : singleWindowTitle ?? (unlimited ? unlimitedLabel : balance !== null ? t.balanceRemaining : t.unavailableStatus);
+  const metricTitle = snapshot.provider === "antigravity" && showQuotaWindowList
+    ? (language === "en" ? "Lowest remaining by window" : "各周期最低剩余额度")
+    : showQuotaWindowList ? t.quotaWindows : singleWindowTitle ?? (unlimited ? unlimitedLabel : balance !== null ? t.balanceRemaining : t.unavailableStatus);
   const metricLabel = showQuotaWindowList
     ? t.quotaWindows
     : singleRemaining !== null && singleQuotaWindow
@@ -1098,7 +1108,7 @@ export const QuotaOrb = memo(function QuotaOrb({ snapshot, onDrag, onHover, lang
   const activeLanguage = normalizeLanguage(language);
   const t = copy[activeLanguage];
   const quotaWindows = trackedQuotaWindows(snapshot);
-  const orbQuota = quotaWindows.find(({ period }) => period === "weekly") ?? quotaWindows[0] ?? null;
+  const orbQuota = headlineQuota(snapshot, quotaWindows);
   const remaining = orbQuota ? clampPercent(orbQuota.window.remainingPercent) : null;
   const balance = snapshot.balanceRemaining ?? null;
   const unlimited = snapshot.balanceUnit === "unlimited";
@@ -1236,7 +1246,7 @@ export const QuotaBar = memo(function QuotaBar({
   const hoverTimer = useRef<number | null>(null);
   const activeLanguage = normalizeLanguage(language);
   const quotaWindows = trackedQuotaWindows(snapshot);
-  const quota = quotaWindows.find(({ period }) => period === "weekly") ?? quotaWindows[0] ?? null;
+  const quota = headlineQuota(snapshot, quotaWindows);
   const remaining = quota ? clampPercent(quota.window.remainingPercent) : null;
   const balance = snapshot.balanceRemaining ?? null;
   const unlimited = snapshot.balanceUnit === "unlimited";

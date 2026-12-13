@@ -12,11 +12,17 @@ Quota Float treats every provider as an isolated, read-only adapter behind `src-
 | TRAE | Supported | Not implemented | Existing Windows sign-in state and entitlement service; TRAE signed in |
 | WorkBuddy | Supported | Not implemented | Existing Windows sign-in state and quota service; WorkBuddy signed in |
 | Volcengine Ark Coding Plan | Supported | Supported | Authenticated Ark CLI read-only usage command; Ark CLI installed and signed in |
-| Google Antigravity | Supported | Supported | CSRF-protected loopback language-server quota service; Antigravity running and signed in |
+| Google Antigravity | Supported | Supported | Desktop 2.x local quota summary or legacy language-server status. Keep Antigravity running and signed in. |
 
 This matrix describes the adapters compiled by the current source tree. It is not a claim that every source has recently been exercised with a real account on every supported operating system. In particular, the non-Windows Qoder, TRAE, and WorkBuddy branches intentionally return no detected provider.
 
-The package manifests currently identify the source tree as `0.3.9`. The latest complete public release record in this repository is [`v0.3.8`](RELEASE-0.3.8.md); later source changes are not represented as published until matching release evidence exists.
+### Antigravity desktop
+
+Enable monitoring and visibility in **Providers**. Desktop 2.x publishes a local service descriptor. Quota Float verifies the process and listening port before requesting quota over loopback HTTPS, without proxies or redirects. It never forwards the service token to the UI. Older language servers can still provide their existing status-based quota.
+
+For each explicit 5-hour or weekly window the lowest measured remaining fraction across model groups wins. Compact views show the tighter window. A missing fraction is unknown, while an explicit zero means exhausted. An absent reset time is left unknown. A failed refresh follows the normal stale-data policy.
+
+The Windows integration check requires a signed-in instance. Run `cargo test --manifest-path src-tauri/Cargo.toml --lib antigravity::tests::live_desktop_quota -- --ignored --nocapture` to verify detection without printing account data or quota values. A Windows check does not validate a macOS installation.
 
 ## Automated contract
 
